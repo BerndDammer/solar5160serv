@@ -1,0 +1,10 @@
+Notes
+The implementation covers the core 8088 instruction set: ALU operations, MOV, stack operations, jumps, CALL/RET, loops, string operations with REP/REPNE, shifts/rotates, MUL/DIV, port I/O, and interrupt handling.
+
+cpu8088_step() executes one instruction, including prefixes; cpu8088_run() executes until the requested cycle budget is consumed or the CPU is halted without a pending interrupt.
+
+Cycle counts are conservative fixed estimates; they can be replaced with per-opcode timing tables if cycle-accurate 8088 emulation is required.
+
+Memory and I/O accesses exclusively call cpu8088_mem_* and cpu8088_io_*, as required.
+
+The public API matches the declarations in cpu8088.h.
