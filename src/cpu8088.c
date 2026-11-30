@@ -1,6 +1,8 @@
 #include "cpu8088.h"
 #include "cpu8088mem.h"
 
+#include <stddef.h>
+
 /* Segment override sentinel values */
 enum {
     SEG_NONE = 0,

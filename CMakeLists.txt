@@ -33,9 +33,28 @@ project(solar5160serv C CXX ASM)
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
-# Add executable. Default name is the project name, version 0.1
 
-add_executable(solar5160serv solar5160serv.c )
+###########################################################################################
+
+include_directories(
+        ${PROJECT_SOURCE_DIR}/include
+        ${PROJECT_SOURCE_DIR}/src
+)
+
+file(GLOB all_SRCS
+        "${PROJECT_SOURCE_DIR}/include/*.h"
+        "${PROJECT_SOURCE_DIR}/include/*.hpp"
+        "${PROJECT_SOURCE_DIR}/src/*.cpp"
+        "${PROJECT_SOURCE_DIR}/src/*.c"
+        "${PROJECT_SOURCE_DIR}/src/*.s"
+)
+
+
+add_executable(solar5160serv ${all_SRCS})
+
+#####################################################################################
+
+
 
 pico_set_program_name(solar5160serv "solar5160serv")
 pico_set_program_version(solar5160serv "0.1")
